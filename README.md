@@ -1,39 +1,31 @@
-# 🔧 LPC2148 Menu-Driven RTC Configuration and Scheduled Device Control System
+# 📚 Library Management System Using C
 
 ## 📌 Overview
 
-This project is a menu-driven Embedded Systems application developed using the **LPC2148 ARM7 microcontroller** and **Embedded C**.
+The Library Management System is a menu-driven application developed using **C Programming**.
 
-The system uses the LPC2148 internal **Real-Time Clock (RTC)** to maintain the current time, date and day. A **16×2 LCD** displays the information, while a **4×4 matrix keypad** is used for user input and configuration.
+The project uses a **Singly Linked List (SLL)** to maintain book records dynamically and **File Handling** to store book information permanently in a text file.
 
-A configuration switch connected to **EINT0** is used to enter the configuration menu.
+Users can add, display, search, edit, count and issue books through a menu-driven interface.
 
-The user can configure:
-
-- ⏰ RTC Time
-- 📅 RTC Date
-- 🗓️ RTC Day
-- 🟢 Device ON Time
-- 🔴 Device OFF Time
-
-The system continuously compares the current RTC time with the programmed schedule and automatically controls the connected **LED/device**.
+The system also prevents duplicate book records and loads previously saved records when the application starts.
 
 ---
 
 ## 🎯 Objective
 
-The main objective of this project is to develop a simple time-based device control system using the LPC2148 microcontroller.
+The main objective of this project is to develop a simple and efficient Library Management System using C programming concepts.
 
 The project combines:
 
-- ⏰ RTC-based time management
-- 📋 Menu-driven configuration
-- ⌨️ Keypad-based user interaction
-- 🔘 External interrupt-based menu access
-- ⚙️ Programmable ON/OFF scheduling
-- 💡 Automatic device control
-- 📅 Date and time validation
-- 🧩 Modular Embedded C implementation
+- 📖 Book record management
+- 🔗 Singly Linked List implementation
+- 👉 Structure pointers
+- 🧠 Dynamic memory allocation
+- ⚙️ User-defined functions
+- 💾 File handling
+- 🧩 Modular programming
+- 🛠️ Automated compilation using Makefile
 
 ---
 
@@ -41,205 +33,124 @@ The project combines:
 
 | Feature | Description |
 |---|---|
-| ⏰ RTC Clock | Maintains current time and date |
-| 📺 LCD Display | Displays time, date, day and menu information |
-| ⌨️ Keypad | Provides user input and configuration |
-| 🔘 EINT0 | Opens the configuration menu |
-| ⚙️ Schedule | Allows ON/OFF time configuration |
-| 💡 Device Control | Automatically controls the LED/device |
-| 🌙 Midnight Schedule | Supports schedules crossing midnight |
-| 📅 Date Validation | Checks valid dates |
-| 🗓️ Leap-Year Validation | Handles February 29 correctly |
-| 🧩 Modular Design | Uses separate application and driver modules |
+| ➕ Add Book | Adds new book records |
+| 📋 Display Books | Displays all available book records |
+| 🔢 Count Books | Counts available copies of a specific book |
+| ✏️ Edit Book | Updates book information |
+| 📤 Issue Book | Issues a book and decreases its available count |
+| 🔍 Search by Title | Finds books using the book title |
+| 👤 Search by Author | Finds books using the author name |
+| 💾 Save Records | Saves book information in a text file |
+| 🔄 Load Records | Loads previously saved records |
+| 🛡️ Duplicate Check | Prevents duplicate title-author records |
 
 ---
 
-## 🧰 Hardware
+## 🧰 Technologies Used
 
-- 🔧 LPC2148 ARM7 Microcontroller
-- 📺 16×2 LCD
-- ⌨️ 4×4 Matrix Keypad
-- 💡 LED / Device
-- 🔘 Configuration Switch
-- ⏰ Internal RTC
-- 🎛️ 10K Potentiometer
-- 🔩 330Ω Resistor
-- 🔌 Power Supply
-
----
-
-## 💻 Software Tools
-
-- 🛠️ Keil µVision
-- 💻 Embedded C
-- 🧪 Proteus
+- 💻 C Programming
+- 🔗 Singly Linked List
+- 🏗️ Structures and Pointers
+- 🧠 Dynamic Memory Allocation
+- 📂 File Handling
+- 🛠️ GCC Compiler
+- ⚙️ Makefile
+- 🐧 Linux Terminal
+- 🐙 Git and GitHub
 
 ---
 
 ## 🧠 System Architecture
 
-The **LPC2148** acts as the main controller of the system.
+The application uses a Singly Linked List as its primary data structure.
 
-### Inputs
+### Input
 
-- ⏰ Internal RTC
-- ⌨️ 4×4 Matrix Keypad
-- 🔘 EINT0 Configuration Switch
+- Book Name
+- Author Name
+- Number of Pages
+- Available Book Count
+- Menu Selection
 
-### Outputs
+### Processing
 
-- 📺 16×2 LCD
-- 💡 LED / Device
+- Create and allocate book nodes
+- Insert new records into the linked list
+- Search and compare book records
+- Update book information
+- Issue books and update available count
+- Save and load records using file handling
+
+### Output
+
+- 📋 Book information
+- 🔢 Available book count
+- 🔍 Search results
+- ✏️ Updated records
+- 💾 File storage confirmation
 
 ### Overall Working Flow
 
 ```text
-RTC
- ↓
-Current Time
- ↓
-Schedule Comparison
- ↓
-LED / Device ON or OFF
+       User Input
+           ↓
+      Main Menu
+           ↓
+    Select Operation
+           ↓
+   Library Operations
+           ↓
+    Singly Linked List
+           ↓
+    Display / Update
+           ↓
+      File Handling
+           ↓
+       books.txt
 ```
 
-### Configuration Flow
+---
+
+## 🔗 Singly Linked List Implementation
+
+Each book is maintained as a node in a Singly Linked List.
+
+### Book Structure
+
+```c
+struct Book
+{
+    char name[50];
+    char author[50];
+    int pages;
+    int count;
+    struct Book *next;
+};
+```
+
+### Node Representation
 
 ```text
-Configuration Switch
-        ↓
-      EINT0
-        ↓
-Configuration Menu
-        ↓
-   Keypad Input
-        ↓
-RTC / Schedule Settings
-        ↓
-Normal Operation
+ HEAD
+  |
+  v
++------------------+      +------------------+
+| Book 1           |      | Book 2           |
+| Name             |      | Name             |
+| Author           |      | Author           |
+| Pages            |      | Pages            |
+| Count            |      | Count            |
+| Next ------------+----->| Next = NULL      |
++------------------+      +------------------+
 ```
 
----
+Each node stores book information and a pointer to the next node.
 
-## 🖼️ Project Images
+### Memory Management
 
-### 🏗️ Block Diagram
-
-![LPC2148 Mini Project](Proteus/mini%20project.jpeg)
-
-### 🔄 Workflow Diagram
-
-![LPC2148 Workflow Diagram](Proteus/Flowdiagram.jpeg)
-
-### 📺 LCD Interface
-
-![LPC2148 LCD Interface](Proteus/LPC2148_LCD.png)
-
-### 📋 Main Menu
-
-![Main Menu](Proteus/Main%20Menu.png)
-
-### ⏰ RTC Menu
-
-![RTC Menu](Proteus/RTC.png)
-
-### ⚙️ Schedule Menu
-
-![Schedule Menu](Proteus/SCH.png)
-
-### 🟢🔴 ON/OFF Configuration
-
-![ON OFF Configuration](Proteus/On_Off.png)
-
-
-
-## 🔌 Hardware Connections
-
-### 📺 LCD Interface
-
-The 16×2 LCD is connected in **8-bit mode**.
-
-| LCD Signal | LPC2148 Connection |
-|---|---|
-| D0 | P0.8 |
-| D1 | P0.9 |
-| D2 | P0.10 |
-| D3 | P0.11 |
-| D4 | P0.12 |
-| D5 | P0.13 |
-| D6 | P0.14 |
-| D7 | P0.15 |
-| RS | P0.16 |
-| RW | P0.17 |
-| EN | P0.18 |
-
-The LCD is used to display:
-
-- Current time
-- Current date
-- Day
-- Menu options
-- Schedule information
-- Status messages
-
-### ⌨️ 4×4 Matrix Keypad
-
-The keypad is used for:
-
-- Menu selection
-- Numeric input
-- RTC configuration
-- Schedule configuration
-- Menu navigation
-
-The keypad uses row-column scanning to detect the pressed key.
-
-### 🔘 Configuration Switch
-
-| Device | LPC2148 Pin | Function |
-|---|---|---|
-| Configuration Switch | P0.1 | EINT0 menu request |
-
-When the switch is pressed, an external interrupt is generated. The interrupt sets the `menu_request` flag, and the main program handles the menu operation.
-
----
-
-## 📷 Hardware Setup
-
-<p align="center">
-  <img src="Hardware/Hardware_Setup.jpeg" width="600">
-</p>
-
-## 📺 LCD Setup
-
-<p align="center">
-  <img src="Proteus/LPC2148_LCD.png" width="600">
-</p>
-
----
-
-## ⏰ RTC Management
-
-The LPC2148 internal RTC maintains:
-
-- Hour
-- Minute
-- Second
-- Date
-- Month
-- Year
-- Day of week
-
-### Valid Time Range
-
-| Parameter | Valid Range |
-|---|---|
-| Hour | 0–23 |
-| Minute | 0–59 |
-| Second | 0–59 |
-| Month | 1–12 |
-
-The system validates the entered values before updating the RTC.
+- `malloc()` dynamically allocates memory for a new book node.
+- `free()` releases memory when required.
+- `free_list()` releases all allocated nodes before program termination.
 
 ---
 
@@ -248,301 +159,175 @@ The system validates the entered values before updating the RTC.
 ### Main Menu
 
 ```text
-1. RTC
-2. SCH
-3. EXIT
+========== LIBRARY MANAGEMENT ==========
+
+A. Add Book
+L. List Books
+C. Count Specific Book
+E. Edit Book Information
+T. Take Book
+F. Find Book
+S. Save Book Information
+Q. Quit
+
+Enter Your Choice:
 ```
 
-### RTC Menu
+### ➕ Add Book
 
-```text
-1. TIME
-2. DATE
-3. DAY
-4. BACK
-```
+The user enters the book name, author, number of pages and available count.
 
-### Time Menu
+The system creates a new node and inserts it into the linked list.
 
-```text
-1. HR
-2. MIN
-3. SEC
-4. BACK
-```
+### 📋 Display Books
 
-The user can separately configure:
+Displays all book records stored in the linked list.
 
-- Hour
-- Minute
-- Second
+### 🔢 Count Specific Book
 
-### Date Menu
+Searches for a book using its title and author and displays its available count.
 
-```text
-1. DATE
-2. MONTH
-3. YEAR
-4. BACK
-```
+### ✏️ Edit Book Information
 
-The user can separately configure:
+Allows the user to update the selected book information.
 
-- Date
-- Month
-- Year
+### 📤 Issue Book
 
-### Day Menu
+Searches for the requested book and decreases the available count when copies are available.
 
-```text
-0S 1M 2T 3W
-4T 5F 6S 7B
-```
+### 🔍 Find Book
 
-```text
-0 → Sunday
-1 → Monday
-2 → Tuesday
-3 → Wednesday
-4 → Thursday
-5 → Friday
-6 → Saturday
-7 → Back
-```
+Provides two search operations:
 
-### Schedule Menu
-
-```text
-1. ON
-2. OFF
-3. BACK
-```
-
-The ON and OFF times can be configured separately.
+- Find by Title
+- Find by Author
 
 ---
 
-## ⚙️ Schedule Management
+## 💾 File Handling
 
-The user can configure:
+The project uses a text file named `books.txt` for permanent storage.
 
-```text
-ON Time
-OFF Time
-```
+### Save Operation
 
-The current RTC time is continuously compared with the programmed schedule.
+The `save_books()` function:
 
-### 🟢 Normal Schedule
+1. Opens `books.txt` in write mode.
+2. Traverses the linked list.
+3. Writes book information using `fprintf()`.
+4. Closes the file using `fclose()`.
 
-Example:
+### Load Operation
 
-```text
-ON  = 09:00
-OFF = 17:00
-```
+The `load_books()` function:
 
-Expected operation:
+1. Opens `books.txt` in read mode.
+2. Reads previously saved records.
+3. Creates linked-list nodes dynamically.
+4. Restores book information.
+5. Closes the file.
 
-```text
-08:59 → OFF
-09:00 → ON
-12:00 → ON
-16:59 → ON
-17:00 → OFF
-```
-
-The ON time is included and the OFF time is excluded.
-
-### 🌙 Midnight-Crossing Schedule
-
-The system also supports schedules where the ON time is later than the OFF time.
-
-Example:
+### 📄 Text File Format
 
 ```text
-ON  = 22:00
-OFF = 06:00
+========== LIBRARY BOOKS ==========
+
+Book Name: C Programming
+Author: Dennis Ritchie
+Pages: 300
+Available Count: 5
 ```
 
-Expected operation:
+The file uses a readable text format instead of binary storage.
+
+### 🔄 File Handling Flow
 
 ```text
-21:59 → OFF
-22:00 → ON
-23:59 → ON
-00:00 → ON
-05:59 → ON
-06:00 → OFF
-```
-
-This allows the device to operate across midnight.
-
-### 🚫 Same ON/OFF Time
-
-If:
-
-```text
-ON  = 09:00
-OFF = 09:00
-```
-
-the schedule is rejected because both times are identical.
-
----
-
-## 🛡️ Input Validation
-
-The project validates important user inputs before accepting them.
-
-### Time Validation
-
-```text
-Hour   : 0–23
-Minute : 0–59
-Second : 0–59
-```
-
-### Date Validation
-
-The system checks the valid number of days according to the selected month.
-
-Examples:
-
-```text
-30/04       → Valid
-31/04       → Invalid
-28/02       → Valid
-29/02/2028  → Valid
-29/02/2027  → Invalid
-```
-
-### 🗓️ Leap-Year Validation
-
-The project checks leap years before accepting February 29.
-
-```c
-(year % 400 == 0) ||
-((year % 4 == 0) && (year % 100 != 0))
+       books.txt
+           |
+           v
+       Load Data
+           |
+           v
+    Create Linked List
+           |
+           v
+    Perform Operations
+           |
+           v
+       Save Data
+           |
+           v
+       books.txt
 ```
 
 ---
 
-## 🔘 EINT0 External Interrupt
+## 🖥️ Sample Program Outputs
 
-The configuration switch is connected to:
-
-```text
-P0.1 → EINT0
-```
-
-When the switch is pressed:
+### ➕ Adding a Book
 
 ```text
-Configuration Switch
-        ↓
-      EINT0
-        ↓
-       ISR
-        ↓
-menu_request = 1
-        ↓
-Clear Interrupt
-        ↓
-Main Program
-        ↓
-Configuration Menu
+Enter Your Choice: A
+
+Enter Book Name: C Programming
+Enter Author Name: Dennis Ritchie
+Enter Number of Pages: 300
+Enter Available Count: 5
+
+Book added successfully!
 ```
 
-The ISR only handles the interrupt request. The main program performs the menu and keypad operations.
-
-This keeps the interrupt service routine short and simple.
-
----
-
-## 🔄 Working Principle
-
-1. The LPC2148 initializes the required peripherals.
-2. The RTC maintains the current time and date.
-3. The LCD displays the current RTC information.
-4. The main loop reads the current RTC time.
-5. The schedule is checked continuously.
-6. The LED/device is turned ON or OFF according to the schedule.
-7. When the EINT0 switch is pressed, an interrupt is generated.
-8. The EINT0 ISR sets the `menu_request` flag.
-9. The main program detects the flag and opens the menu.
-10. The user configures the RTC or schedule using the keypad.
-11. After configuration, the system returns to normal operation.
-
----
-
-## 🔄 Main Program Flow
+### 📋 Displaying Books
 
 ```text
-Initialize Peripherals
-        ↓
-Read RTC
-        ↓
-Display Time and Date
-        ↓
-Check Schedule
-        ↓
-Control LED / Device
-        ↓
-Check EINT0 Request
-        ↓
-Open Menu if Requested
-        ↓
-Configure RTC / Schedule
-        ↓
-Return to Normal Operation
+Enter Your Choice: L
+
+Book Name: C Programming
+Author: Dennis Ritchie
+Pages: 300
+Available Count: 5
 ```
 
----
-
-## 🧩 Software Modules
-
-| Module | Responsibility |
-|---|---|
-| `output.c` | Main application, menu and EINT0 handling |
-| `LCD.c` | LCD interface and display operations |
-| `KPM.c` | Keypad scanning and numeric input |
-| `RTCLOCK.c` | RTC initialization and time/date handling |
-| `schedule.c` | ON/OFF schedule processing |
-| `delay.c` | Delay functions |
-
----
-
-## 📁 Project Structure
+### 🛡️ Duplicate Book Prevention
 
 ```text
-LPC2148-RTC-Scheduled-Device-Control/
-│
-├── Source/
-│   ├── output.c
-│   ├── LCD.c
-│   ├── LCD.h
-│   ├── lcd_defines.h
-│   ├── KPM.c
-│   ├── kpm.h
-│   ├── KPM_defines.h
-│   ├── RTCLOCK.c
-│   ├── rtclock.h
-│   ├── schedule.c
-│   ├── schedule.h
-│   ├── delay.c
-│   └── delay.h
-│
-├── Proteus/
-│   ├── LPC2148_Circuit.png
-│   └── mini project.jpeg
-│
-├── Hardware/
-│   ├── Hardware_Setup.jpeg
-│   └── LCD.jpeg
-│
-└── README.md
+Enter Your Choice: A
+
+Book already exists!
 ```
+
+### 📤 Issuing a Book
+
+```text
+Enter Your Choice: T
+
+Book issued successfully!
+```
+
+### 🔢 Counting Available Books
+
+```text
+Enter Your Choice: C
+
+Available Books: 4
+```
+
+### 💾 Saving Book Information
+
+```text
+Enter Your Choice: S
+
+Books saved successfully!
+```
+
+### 🔄 Loading Previous Records
+
+```text
+Books loaded successfully!
+```
+
+*Note: These are illustrative expected outputs, not captured test results.*
 
 ---
 
@@ -550,78 +335,99 @@ LPC2148-RTC-Scheduled-Device-Control/
 
 | Test Case | Expected Result |
 |---|---|
-| Valid time | Accepted |
-| Invalid hour | Rejected |
-| Invalid minute | Rejected |
-| Valid date | Accepted |
-| Invalid date | Rejected |
-| Leap-year date | Accepted when valid |
-| Normal schedule | Device operates correctly |
-| Midnight schedule | Device operates across midnight |
-| Same ON/OFF time | Schedule rejected |
-| EINT0 switch | Configuration menu opens |
-| RTC BACK | Returns to Main Menu |
-| Time BACK | Returns to RTC Menu |
-| Date BACK | Returns to RTC Menu |
-| Day BACK | Returns to RTC Menu |
+| Add a new book | Book added successfully |
+| Add duplicate book | Duplicate record rejected |
+| Display books | All records displayed |
+| Count a specific book | Available count displayed |
+| Search by title | Matching book displayed |
+| Search by author | Matching books displayed |
+| Issue available book | Available count decreases |
+| Issue unavailable book | Not available message |
+| Edit book information | Information updated |
+| Save book records | Records saved in text file |
+| Restart application | Previous records loaded |
+| Search nonexistent book | Book not found message |
 
 ---
 
-## 🧪 Proteus Simulation
+## 🧩 Software Modules
 
-![Proteus Circuit](Proteus/LPC2148_Circuit.png)
-
-The project can be tested using Proteus.
-
-### Simulation Steps
-
-1. Open the project in Keil µVision.
-2. Build the project.
-3. Generate the HEX file.
-4. Open the Proteus circuit.
-5. Load the HEX file into LPC2148.
-6. Start the simulation.
-7. Test the LCD, keypad, RTC, switch and LED/device.
-8. Configure the RTC and schedule.
-9. Verify automatic device control.
-
----
-
-## 📊 Project Demonstration
-
-The project demonstrates:
-
-- ⏰ RTC time and date display
-- 📋 Menu-based configuration
-- ⌨️ Keypad-based input
-- 🔘 EINT0-based menu access
-- ⚙️ ON/OFF schedule configuration
-- 💡 Automatic LED/device control
-- 🌙 Midnight-crossing schedule
-- 📅 Date validation
-- 🗓️ Leap-year validation
-- 🧪 Proteus simulation
-
----
-
-
-
-
----
-
-## 🛠️ Technologies Used
-
-| Category | Technology |
+| Module | Responsibility |
 |---|---|
-| Microcontroller | LPC2148 ARM7 |
-| Programming | Embedded C |
-| Display | 16×2 LCD |
-| Input | 4×4 Matrix Keypad |
-| Time Management | LPC2148 Internal RTC |
-| Interrupt | EINT0 |
-| Output | LED / Device |
-| Development | Keil µVision |
-| Simulation | Proteus |
+| `main.c` | Main function and menu handling |
+| `library.c` | Book management operations |
+| `file.c` | Saving and loading book records |
+| `library.h` | Book structure and function declarations |
+| `Makefile` | Build and clean instructions |
+
+---
+
+## 📁 Project Structure
+
+```text
+Library-Management-System/
+|
+|-- main.c
+|-- library.c
+|-- file.c
+|-- library.h
+|-- Makefile
+|-- README.md
+|-- books.txt
+```
+
+---
+
+## ⚙️ Compilation and Execution
+
+### 🛠️ Compile the Project
+
+```bash
+make
+```
+
+### ▶️ Execute the Application
+
+```bash
+./library
+```
+
+### 🧹 Clean Generated Executable
+
+```bash
+make clean
+```
+
+---
+
+## 🔄 Working Principle
+
+1. The application starts by initializing the linked-list head pointer.
+2. Previous book records are loaded from `books.txt`.
+3. The main menu is displayed.
+4. The user selects an operation.
+5. The selected library function performs the requested operation.
+6. Book information is maintained using the Singly Linked List.
+7. The user can save the updated records.
+8. On quitting, records are saved and allocated memory is released.
+
+---
+
+## 🧪 Concepts Demonstrated
+
+| Concept | Implementation |
+|---|---|
+| Structures | Book record representation |
+| Pointers | Linked-list node connections |
+| Singly Linked List | Dynamic book record management |
+| `malloc()` | Dynamic node allocation |
+| `free()` | Memory deallocation |
+| Functions | Separate library operations |
+| `strcmp()` | String comparison |
+| `fopen()` | File opening |
+| `fprintf()` | Writing book records |
+| `fgets()` | Reading file records |
+| `fclose()` | Closing files |
 
 ---
 
@@ -629,14 +435,14 @@ The project demonstrates:
 
 The project can be extended with:
 
-- 📅 Multiple ON/OFF schedules
-- 🗓️ Weekday-based scheduling
-- 💾 EEPROM/Flash-based schedule storage
-- 📡 UART-based configuration
-- 🔐 Password protection
-- 🔌 Relay-based appliance control
-- 📱 Remote monitoring
-- 📊 Event logging
+- 🗑️ Delete book functionality
+- 👥 Student/member management
+- 📥 Book return functionality
+- 📅 Issue and return date tracking
+- 🔐 User login and authentication
+- 🔍 Improved search functionality
+- 📊 Book issue history
+- ✅ Improved input validation
 
 ---
 
@@ -644,29 +450,39 @@ The project can be extended with:
 
 This project provided practical experience with:
 
-- Embedded C programming
-- ARM7 / LPC2148 programming
-- GPIO configuration
-- RTC programming
-- LCD interfacing
-- Matrix keypad interfacing
-- External interrupt handling
-- Schedule-based device control
-- Date and time validation
-- Hardware/software integration
-- Keil µVision
-- Proteus simulation
+- C programming
+- Structures and pointers
+- Singly Linked List operations
+- Dynamic memory allocation
+- String handling
+- File handling
+- Modular programming
+- Memory management
+- Makefile and GCC
+- Git and GitHub
 
 ---
 
 ## ⭐ Project Summary
 
-The **LPC2148 Menu-Driven RTC Configuration and Scheduled Device Control System** demonstrates how an ARM7 microcontroller can maintain real-time information, accept user settings, and automatically control a device based on a programmed schedule.
+The **Library Management System Using C** demonstrates how a menu-driven application can manage book records using a Singly Linked List and File Handling.
 
-The project combines **RTC, LCD, keypad, GPIO, EINT0, Embedded C and scheduled device control** into a practical Embedded Systems application.
+The project combines **C Programming, Structures, Pointers, Dynamic Memory Allocation, Linked Lists and File Operations** into a practical application.
 
 ---
 
 ## 👨‍💻 Author
 
 **Sudheer Nandipati**
+
+🎓 B.Tech – Electronics and Communication Engineering
+
+💻 C Programming | Embedded Systems Enthusiast
+
+🐙 GitHub: https://github.com/SUDHEER74
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
+
+**Thank you for visiting!** 😊
